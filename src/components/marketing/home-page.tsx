@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 
 import { ArtImage } from "@/components/marketing/art-image";
 import { ContactForm } from "@/components/marketing/forms";
@@ -27,8 +27,13 @@ function IntroOverlay() {
 }
 
 function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const illustrationY = useTransform(scrollYProgress, [0, 1], [0, 100]);
+  const illustrationTilt = useTransform(scrollYProgress, [0, 1], [0, -5]);
+
   return (
-    <section className="hero" id="top" aria-labelledby="hero-title">
+    <section className="hero" id="top" aria-labelledby="hero-title" ref={heroRef}>
       <div className="hero-copy">
         <span className="eyebrow">Independent marketing & creative studio</span>
         <h1 id="hero-title">Good ideas<span>go places.</span></h1>
@@ -40,19 +45,24 @@ function Hero() {
           <Link to="/" hash="projects" className="text-link">See what we make <span aria-hidden="true">↓</span></Link>
         </div>
       </div>
-      <div className="hero-art-wrap" aria-hidden="true">
+      <motion.div className="hero-art-wrap" aria-hidden="true" style={{ y: illustrationY, rotate: illustrationTilt }}>
         <div className="hero-art-blob"><ArtImage name="i1" priority /></div>
         <span className="hero-sticker">Ideas<br />in motion</span>
-      </div>
+      </motion.div>
       <a href="#about" className="hero-scroll">Scroll to explore <span aria-hidden="true">↓</span></a>
     </section>
   );
 }
 
 function Manifesto() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
+  const progressScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
   return (
-    <section className="manifesto-stage" aria-label="What we believe">
+    <section className="manifesto-stage" aria-label="What we believe" ref={sectionRef}>
       <div className="manifesto-sticky">
+        <motion.div className="manifesto-progress" aria-hidden="true" style={{ scaleX: progressScale }} />
         <svg className="manifesto-arc" viewBox="0 0 1000 180" role="img" aria-label="RudolX, ideas that turn lights on">
           <defs><path id="manifesto-curve" d="M 25 155 Q 500 -20 975 155" /></defs>
           <text><textPath href="#manifesto-curve" startOffset="50%" textAnchor="middle">RUDOLX · IDEAS THAT TURN LIGHTS ON · RUDOLX ·</textPath></text>
@@ -75,7 +85,7 @@ function Manifesto() {
 
 function About() {
   return (
-    <section className="about-section section-pad" id="about" aria-labelledby="about-title">
+    <section className="about-section section-pad scroll-reveal" id="about" aria-labelledby="about-title">
       <div className="about-grid">
         <motion.div
           className="about-illustration"
@@ -102,7 +112,7 @@ function About() {
 
 function Services() {
   return (
-    <section className="services-section section-pad" id="services" aria-labelledby="services-title">
+    <section className="services-section section-pad scroll-reveal" id="services" aria-labelledby="services-title">
       <div className="services-head">
         <div>
           <span className="eyebrow">What we do best</span>
@@ -135,7 +145,7 @@ function Services() {
 
 function Projects() {
   return (
-    <section className="projects-section section-pad" id="projects" aria-labelledby="projects-title">
+    <section className="projects-section section-pad scroll-reveal" id="projects" aria-labelledby="projects-title">
       <div className="projects-head">
         <div>
           <span className="eyebrow">Independent concepts · original artwork</span>
@@ -194,7 +204,7 @@ function Benefits() {
     { image: "i5", title: "Leave room for brave.", body: "We look for the human truth, then give it a form people will remember." },
   ];
   return (
-    <section className="benefits-section section-pad" aria-labelledby="benefits-title">
+    <section className="benefits-section section-pad scroll-reveal" aria-labelledby="benefits-title">
       <div className="benefits-head">
         <div>
           <span className="eyebrow">Why work with us?</span>
@@ -218,7 +228,7 @@ function Benefits() {
 
 function Difference() {
   return (
-    <section className="difference-section section-pad" aria-labelledby="difference-title">
+    <section className="difference-section section-pad scroll-reveal" aria-labelledby="difference-title">
       <div className="difference-head">
         <span className="eyebrow">Our DNA</span>
         <h2 className="section-heading" id="difference-title">Less of the usual.<br /><em>More of the useful.</em></h2>
@@ -239,7 +249,7 @@ function Difference() {
 
 function Briefs() {
   return (
-    <section className="briefs-section section-pad" aria-labelledby="briefs-title">
+    <section className="briefs-section section-pad scroll-reveal" aria-labelledby="briefs-title">
       <div className="briefs-head">
         <div>
           <span className="eyebrow">Illustrative briefs · not testimonials</span>
@@ -268,7 +278,7 @@ function Crew() {
     { image: "i9", label: "Growth", title: "Help it travel." },
   ];
   return (
-    <section className="crew-section section-pad" aria-labelledby="crew-title">
+    <section className="crew-section section-pad scroll-reveal" aria-labelledby="crew-title">
       <div className="crew-head">
         <div>
           <span className="eyebrow">The RudolX point of view</span>
@@ -294,7 +304,7 @@ function Crew() {
 
 function Faq() {
   return (
-    <section className="faq-section section-pad" id="faqs" aria-labelledby="faq-title">
+    <section className="faq-section section-pad scroll-reveal" id="faqs" aria-labelledby="faq-title">
       <div className="faq-layout">
         <div>
           <span className="eyebrow">You ask, we answer</span>
