@@ -1,16 +1,16 @@
 /** Business details shown across the site. PLACEHOLDERS: replace with the real ones. */
 export const site = {
   name: "RudolX",
-  phone: "+91 00000 00000",
-  email: "hello@rudolx.example",
-  address: ["Your street, Your area,", "Your city - 000000"],
+  phone: "9376132005",
+  email: "ronakjindal906@gmail.com",
+  address: [],
   clockCity: "INDIA",
 } as const;
 
 export const socials = [
-  { label: "Linkedin", href: "https://www.linkedin.com/" },
-  { label: "Instagram", href: "https://www.instagram.com/" },
-  { label: "Youtube", href: "https://www.youtube.com/" },
+  { label: "LinkedIn" },
+  { label: "Instagram" },
+  { label: "YouTube" },
 ] as const;
 
 export type NavItem = { label: string; to: "/" | "/work" | "/workshops" | "/careers"; hash?: string };

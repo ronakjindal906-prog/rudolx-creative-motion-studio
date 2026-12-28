@@ -127,15 +127,15 @@ export function SiteFooter() {
       <div className="footer-contact-strip">
         <div>
           <span className="eyebrow">Phone</span>
-          <span>{site.phone}</span>
+          <a href={`tel:${site.phone}`}>{site.phone}</a>
         </div>
         <div>
           <span className="eyebrow">Email</span>
-          <span>{site.email}</span>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
         </div>
         <div>
           <span className="eyebrow">Address</span>
-          <span>{site.address.join(" ")}</span>
+          <span>{site.address.length ? site.address.join(" ") : "Not provided"}</span>
         </div>
       </div>
       <div className="footer-wordmark" aria-label="RudolX">
