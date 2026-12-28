@@ -82,9 +82,8 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const onDarkHero =
-    pathname === "/" ||
-    (pathname.startsWith("/work/") && pathname.length > "/work/".length);
+  const onHomeHero = pathname === "/" && !scrolled;
+  const onDarkHero = pathname.startsWith("/work/") && pathname.length > "/work/".length;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -108,7 +107,9 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className={`site-header${scrolled || onDarkHero ? " is-scrolled" : ""}${open ? " is-menu-open" : ""}`}>
+      <header
+        className={`site-header${onHomeHero ? " is-video-top" : ""}${scrolled || onDarkHero ? " is-scrolled" : ""}${open ? " is-menu-open" : ""}`}
+      >
         <Link
           to="/"
           hash="top"
@@ -118,6 +119,12 @@ export function SiteHeader() {
         >
           Rudol<span>X</span>
         </Link>
+        {onHomeHero && !open ? (
+          <div className="header-live-clock" aria-hidden="true">
+            <i />
+            <StudioClock />
+          </div>
+        ) : null}
         <button
           type="button"
           className="menu-toggle"
