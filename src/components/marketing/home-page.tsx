@@ -1,0 +1,354 @@
+import { Link } from "@tanstack/react-router";
+import { motion } from "motion/react";
+import { useEffect, useState } from "react";
+
+import { ArtImage } from "@/components/marketing/art-image";
+import { ContactForm } from "@/components/marketing/forms";
+import { ProjectCard } from "@/components/marketing/project-card";
+import {
+  briefs,
+  cases,
+  faqs,
+  industries,
+  numbers,
+  ours,
+  services,
+  theirs,
+} from "@/lib/content";
+import { site } from "@/lib/site";
+
+function IntroOverlay() {
+  return (
+    <div className="site-intro" aria-hidden="true">
+      <span className="intro-mark">R</span>
+      <span className="intro-word">RudolX</span>
+    </div>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="hero" id="top" aria-labelledby="hero-title">
+      <div className="hero-copy">
+        <span className="eyebrow">Independent marketing & creative studio</span>
+        <h1 id="hero-title">Good ideas<span>go places.</span></h1>
+        <p className="hero-lede">We give ambitious brands the strategy, story and making power to move forward.</p>
+        <div className="hero-actions">
+          <Link to="/" hash="contact" className="round-link">
+            <span>Tell us what you’re making</span><span aria-hidden="true">↗</span>
+          </Link>
+          <Link to="/" hash="projects" className="text-link">See what we make <span aria-hidden="true">↓</span></Link>
+        </div>
+      </div>
+      <div className="hero-art-wrap" aria-hidden="true">
+        <div className="hero-art-blob"><ArtImage name="i1" priority /></div>
+        <span className="hero-sticker">Ideas<br />in motion</span>
+      </div>
+      <a href="#about" className="hero-scroll">Scroll to explore <span aria-hidden="true">↓</span></a>
+    </section>
+  );
+}
+
+function Manifesto() {
+  return (
+    <section className="manifesto-stage" aria-label="What we believe">
+      <div className="manifesto-sticky">
+        <svg className="manifesto-arc" viewBox="0 0 1000 180" role="img" aria-label="RudolX, ideas that turn lights on">
+          <defs><path id="manifesto-curve" d="M 25 155 Q 500 -20 975 155" /></defs>
+          <text><textPath href="#manifesto-curve" startOffset="50%" textAnchor="middle">RUDOLX · IDEAS THAT TURN LIGHTS ON · RUDOLX ·</textPath></text>
+        </svg>
+        <motion.h2
+          className="manifesto-title"
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        >
+          Make it clear.<br />Make it <em>count.</em>
+        </motion.h2>
+        <p className="manifesto-copy">The best work starts with a good question, gets better with a brave idea, and earns its place in the real world.</p>
+        <span className="manifesto-mark">R·X / 01</span>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section className="about-section section-pad" id="about" aria-labelledby="about-title">
+      <div className="about-grid">
+        <motion.div
+          className="about-illustration"
+          initial={{ opacity: 0, rotate: -8, scale: 0.94 }}
+          whileInView={{ opacity: 1, rotate: -3, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.7 }}
+        >
+          <ArtImage name="i2" alt="Original RudolX hand-drawn creative illustration" />
+        </motion.div>
+        <div className="about-copy">
+          <span className="eyebrow">A small studio for big moves</span>
+          <h2 className="section-heading" id="about-title">Strategy with<br />a <em>spark.</em></h2>
+          <p className="section-lede">RudolX brings clear thinking and creative craft together. From the first “what if?” to the last detail on screen, we build work that feels like you and gives people a reason to care.</p>
+          <div className="about-note">
+            <strong>01 → 01</strong>
+            <span>One connected team, from the first thought to the finished thing.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Services() {
+  return (
+    <section className="services-section section-pad" id="services" aria-labelledby="services-title">
+      <div className="services-head">
+        <div>
+          <span className="eyebrow">What we do best</span>
+          <h2 className="section-heading" id="services-title">Good work.<br /><em>All together.</em></h2>
+        </div>
+        <p className="section-lede">Bring us one piece or the whole puzzle. We connect the thinking, making and momentum behind your next move.</p>
+      </div>
+      <div className="service-list">
+        {services.map((service, index) => {
+          const image = service.media[0] ?? "g1";
+          return (
+            <article className="service-row" key={service.title}>
+              <div>
+                <span className="service-number">0{index + 1} / 04</span>
+                <h3 className="service-title">{service.title}</h3>
+                <p className="service-summary">{service.line}</p>
+              </div>
+              <p className="service-summary">{service.body}</p>
+              <div className="service-art"><ArtImage name={image} alt={`${service.title} concept artwork`} /></div>
+              <div className="service-tags" aria-label={`${service.title} capabilities`}>
+                {service.tags.map((tag) => <span key={tag}>{tag}</span>)}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function Projects() {
+  return (
+    <section className="projects-section section-pad" id="projects" aria-labelledby="projects-title">
+      <div className="projects-head">
+        <div>
+          <span className="eyebrow">Independent concepts · original artwork</span>
+          <h2 className="section-heading" id="projects-title">A few ideas<br />in the <em>wild.</em></h2>
+        </div>
+        <Link to="/work" className="round-link"><span>See all concept work</span><span aria-hidden="true">↗</span></Link>
+      </div>
+      <div className="project-grid">
+        {cases.slice(0, 3).map((item) => <ProjectCard item={item} key={item.slug} />)}
+      </div>
+      <p className="project-disclaimer">Every project shown is an independent concept for an invented brand, not client work.</p>
+    </section>
+  );
+}
+
+function IndustryMarquee() {
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  const words = [...industries, ...industries];
+  return (
+    <section className="industries-section" id="industries" aria-labelledby="industries-title">
+      <div className="industries-head">
+        <div>
+          <span className="eyebrow">A lot of worlds. One curious mind.</span>
+          <h2 className="section-heading" id="industries-title">Curiosity has<br />no <em>category.</em></h2>
+        </div>
+        <button className="marquee-control" type="button" onClick={() => setPlaying((value) => !value)}>
+          {playing ? "Pause ticker" : "Play ticker"}
+        </button>
+      </div>
+      <div className="industry-marquee-window" aria-label="Industries RudolX is curious about">
+        <div className="industry-track" data-paused={!playing}>
+          {words.map((word, index) => <span className="industry-word" key={`${word}-${index}`}>{word}<b aria-hidden="true">✳</b></span>)}
+        </div>
+      </div>
+      <div className="stats-row" aria-label="Studio snapshot">
+        {numbers.map((stat) => (
+          <div className="stat-item" key={stat.label}>
+            <strong className="stat-value">{stat.value}{stat.suffix}</strong>
+            <span className="stat-label">{stat.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Benefits() {
+  const cards = [
+    { image: "i3", title: "Think before making.", body: "A clear idea gives every detail a job and every channel a reason to exist." },
+    { image: "i4", title: "Make it together.", body: "Strategy, design and production stay in the same conversation from day one." },
+    { image: "i5", title: "Leave room for brave.", body: "We look for the human truth, then give it a form people will remember." },
+  ];
+  return (
+    <section className="benefits-section section-pad" aria-labelledby="benefits-title">
+      <div className="benefits-head">
+        <div>
+          <span className="eyebrow">Why work with us?</span>
+          <h2 className="section-heading" id="benefits-title">Better thinking.<br /><em>Better making.</em></h2>
+        </div>
+        <p className="section-lede">Good work is a team sport. We keep the process close, the thinking clear and the work full of intent.</p>
+      </div>
+      <div className="benefits-grid">
+        {cards.map((card, index) => (
+          <article className="benefit-card" key={card.title}>
+            <ArtImage name={card.image} alt="" />
+            <span className="eyebrow text-cream/60">0{index + 1}</span>
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Difference() {
+  return (
+    <section className="difference-section section-pad" aria-labelledby="difference-title">
+      <div className="difference-head">
+        <span className="eyebrow">Our DNA</span>
+        <h2 className="section-heading" id="difference-title">Less of the usual.<br /><em>More of the useful.</em></h2>
+      </div>
+      <div className="difference-table">
+        <div className="difference-column old">
+          <h3 className="difference-title">The same old thing</h3>
+          <ul>{theirs.map((line) => <li key={line}>{line}</li>)}</ul>
+        </div>
+        <div className="difference-column new">
+          <h3 className="difference-title">A more RudolX way</h3>
+          <ul>{ours.map((line) => <li key={line}>{line}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Briefs() {
+  return (
+    <section className="briefs-section section-pad" aria-labelledby="briefs-title">
+      <div className="briefs-head">
+        <div>
+          <span className="eyebrow">Illustrative briefs · not testimonials</span>
+          <h2 className="section-heading" id="briefs-title">A familiar<br /><em>starting point.</em></h2>
+        </div>
+        <p className="section-lede">A few made-up situations to show how a conversation could begin. Your real challenge will be your own.</p>
+      </div>
+      <div className="briefs-grid">
+        {briefs.slice(0, 3).map((brief) => (
+          <article className="brief-card" key={brief.who}>
+            <span className="brief-label">Sample brief · {brief.who}</span>
+            <blockquote>“{brief.text}”</blockquote>
+            <p>{brief.start}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Crew() {
+  const crew = [
+    { image: "i6", label: "Strategy", title: "Find the point." },
+    { image: "i7", label: "Identity", title: "Give it a shape." },
+    { image: "i8", label: "Content", title: "Make it move." },
+    { image: "i9", label: "Growth", title: "Help it travel." },
+  ];
+  return (
+    <section className="crew-section section-pad" aria-labelledby="crew-title">
+      <div className="crew-head">
+        <div>
+          <span className="eyebrow">The RudolX point of view</span>
+          <h2 className="section-heading" id="crew-title">Different minds.<br /><em>One direction.</em></h2>
+        </div>
+        <p className="section-lede">A studio is a way of working: curious, generous with ideas and careful with the details.</p>
+      </div>
+      <div className="crew-grid">
+        {crew.map((person) => (
+          <article className="crew-card" key={person.label}>
+            <ArtImage name={person.image} alt={`Original illustration for ${person.label}`} />
+            <div className="crew-card-copy"><span>{person.label}</span><h3>{person.title}</h3></div>
+          </article>
+        ))}
+        <div className="crew-cta">
+          <h3>Good people<br />make good work.</h3>
+          <Link to="/careers" className="round-link round-link-light"><span>Meet RudolX careers</span><span aria-hidden="true">↗</span></Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Faq() {
+  return (
+    <section className="faq-section section-pad" id="faqs" aria-labelledby="faq-title">
+      <div className="faq-layout">
+        <div>
+          <span className="eyebrow">You ask, we answer</span>
+          <h2 className="section-heading" id="faq-title">A few things<br /><em>you might ask.</em></h2>
+          <p className="section-lede">If your question isn’t here, send it our way and we’ll start there.</p>
+        </div>
+        <div className="faq-list">
+          {faqs.map((faq, index) => (
+            <details key={faq.q} open={index === 0}>
+              <summary>{faq.q}</summary>
+              <p>{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section className="contact-section" id="contact" aria-labelledby="contact-title">
+      <div className="contact-panel">
+        <div className="contact-copy">
+          <span className="eyebrow">Need a custom quote?</span>
+          <h2 className="contact-heading" id="contact-title">Let’s make<br />a move.</h2>
+          <p>Tell us what you’re trying to change, make or grow. A little context is a great place to start.</p>
+          <div className="contact-details">
+            <div><span className="eyebrow">Phone</span><a href={`tel:${site.phone}`}>{site.phone}</a></div>
+            <div><span className="eyebrow">Email</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
+          </div>
+        </div>
+        <ContactForm />
+      </div>
+    </section>
+  );
+}
+
+export function HomePage() {
+  return (
+    <>
+      <IntroOverlay />
+      <Hero />
+      <Manifesto />
+      <About />
+      <Services />
+      <Projects />
+      <IndustryMarquee />
+      <Benefits />
+      <Difference />
+      <Briefs />
+      <Crew />
+      <Faq />
+      <Contact />
+    </>
+  );
+}

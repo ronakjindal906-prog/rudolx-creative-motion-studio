@@ -69,7 +69,7 @@ export const joinWorkshop = createServerFn({ method: "POST" })
       return { ok: false };
     }
     if (data.trap) return { ok: true };
-    await notifyOwner(
+    const result = await notifyOwner(
       {
         subject: "New workshop sign-up on the RudolX website",
         text: `Name: ${data.firstName} ${data.lastName}\nEmail: ${data.email}\nPhone: ${data.phone || "-"}\nOrganisation: ${data.organisation || "-"}\nDescribes them: ${data.describesYou || "-"}\n\n${data.question}`,
@@ -77,5 +77,6 @@ export const joinWorkshop = createServerFn({ method: "POST" })
       },
       { apiKey: process.env["LOVABLE_API_KEY"], idempotencyKey: `workshop-${id}` },
     );
+    console.log("owner notification", JSON.stringify(result));
     return { ok: true };
   });
