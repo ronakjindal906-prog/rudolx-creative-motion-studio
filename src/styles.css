@@ -3331,13 +3331,11 @@ button:disabled {
   color: inherit;
 }
 
-/* Solid black top bar overlaps the video's baked-in top bar directly — zero duplicate RudolX/MENU */
+/* Crop both the baked-in top bar (~9.5%) and bottom-right embedded icons (~12%) so only real controls show */
 .video-hero-stage {
-  align-items: flex-start;
   background: #050505;
-  display: flex;
-  justify-content: center;
-  min-height: 100svh;
+  height: 100svh;
+  min-height: 540px;
   overflow: hidden;
   padding-top: 0;
   position: relative;
@@ -3345,12 +3343,11 @@ button:disabled {
 }
 
 .video-hero-media {
-  clip-path: inset(9.5% 0 0 0);
   display: block;
-  height: 100svh;
-  max-height: 100svh;
+  height: 126%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center center;
+  transform: translateY(-9.5%);
   width: 100%;
 }
 
@@ -3491,15 +3488,18 @@ button:disabled {
   }
 
   .video-hero-stage {
-    min-height: 52svh;
-    padding-top: 0;
+    height: auto;
+    min-height: 0;
+    padding-top: 56px;
   }
 
   .video-hero-media {
     aspect-ratio: 16 / 9;
+    clip-path: inset(9.5% 0 13% 0);
     height: auto;
     max-height: none;
     object-fit: contain;
+    transform: none;
   }
 
   .video-hero-controls {
