@@ -3269,3 +3269,203 @@ button:disabled {
     animation: none;
   }
 }
+
+/* =====================================================================
+ * Torchlight-style full-bleed opening video hero + floating action dock
+ * ===================================================================== */
+
+.video-hero {
+  background: var(--soot);
+  color: var(--cream);
+  position: relative;
+  width: 100%;
+}
+
+.video-hero-stage {
+  align-items: center;
+  background: #050505;
+  display: flex;
+  justify-content: center;
+  min-height: 100svh;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.video-hero-media {
+  display: block;
+  height: 100%;
+  max-height: 100svh;
+  object-fit: cover;
+  width: 100%;
+}
+
+.video-hero-controls {
+  align-items: center;
+  bottom: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  left: clamp(16px, 3vw, 32px);
+  position: absolute;
+  z-index: 20;
+}
+
+.video-ctrl-btn {
+  align-items: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: color-mix(in oklab, var(--cream) 90%, transparent);
+  border: 1px solid color-mix(in oklab, var(--ink) 16%, transparent);
+  border-radius: 999px;
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  gap: 6px;
+  height: 36px;
+  letter-spacing: 0.06em;
+  padding: 0 14px;
+  text-transform: uppercase;
+  transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+}
+
+.video-ctrl-btn:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--cream);
+  transform: translateY(-1px);
+}
+
+.video-ctrl-icon {
+  justify-content: center;
+  padding: 0;
+  width: 36px;
+}
+
+.video-hero-progress {
+  background: color-mix(in oklab, var(--cream) 18%, transparent);
+  bottom: 0;
+  height: 3px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  z-index: 20;
+}
+
+.video-hero-progress i {
+  background: var(--brand);
+  display: block;
+  height: 100%;
+  transform-origin: 0 50%;
+  width: 100%;
+}
+
+.video-hero-suite {
+  background: var(--soot);
+  margin: 0 auto;
+  max-width: 1440px;
+  padding: 18px clamp(18px, 4vw, 48px) 26px;
+}
+
+/* Floating bottom-right action dock matching the 3 buttons in the video */
+.floating-dock {
+  bottom: 18px;
+  position: fixed;
+  right: 18px;
+  z-index: 75;
+}
+
+.floating-dock-pill {
+  align-items: center;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in oklab, var(--cream) 94%, transparent);
+  border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
+  border-radius: 999px;
+  box-shadow: 0 14px 36px color-mix(in oklab, #000 22%, transparent);
+  display: inline-flex;
+  gap: 8px;
+  padding: 6px 8px;
+}
+
+.floating-dock-btn {
+  align-items: center;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  height: 40px;
+  justify-content: center;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  width: 40px;
+}
+
+.floating-dock-btn:hover {
+  box-shadow: 0 6px 14px color-mix(in oklab, #000 20%, transparent);
+  transform: translateY(-2px) scale(1.06);
+}
+
+.floating-dock-btn.is-brand {
+  background: var(--cream);
+  border: 1px solid color-mix(in oklab, var(--brand) 28%, transparent);
+  color: var(--brand);
+}
+
+.dock-brand-mark {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.floating-dock-btn.is-call {
+  background: var(--brand);
+  color: var(--cream);
+}
+
+.floating-dock-btn.is-chat {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+@media (max-width: 640px) {
+  .video-hero-stage {
+    min-height: 56svh;
+  }
+
+  .video-hero-media {
+    aspect-ratio: 16 / 9;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+  }
+
+  .video-hero-controls {
+    bottom: 12px;
+    left: 12px;
+  }
+
+  .video-ctrl-btn {
+    font-size: 0.6rem;
+    height: 32px;
+    padding: 0 11px;
+  }
+
+  .video-ctrl-icon {
+    padding: 0;
+    width: 32px;
+  }
+
+  .floating-dock {
+    bottom: 14px;
+    right: 12px;
+  }
+
+  .floating-dock-btn {
+    height: 36px;
+    width: 36px;
+  }
+}

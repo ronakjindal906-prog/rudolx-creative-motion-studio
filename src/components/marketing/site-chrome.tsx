@@ -1,8 +1,62 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { MessageSquare, Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { StudioClock } from "@/components/marketing/editing-suite";
 import { footerItems, menuItems, site, socials } from "@/lib/site";
+
+/**
+ * Functional bottom-right floating action dock mirroring the 3 circular buttons
+ * in the opening RudolX video (Brand/Work, Call Phone, Message/Contact).
+ */
+export function FloatingActionDock() {
+  const navigate = useNavigate();
+
+  function goToContact() {
+    const contactEl = document.getElementById("contact");
+    if (contactEl) {
+      contactEl.scrollIntoView({ behavior: "smooth" });
+      window.setTimeout(() => {
+        const input = contactEl.querySelector<HTMLInputElement>("input[name='name']");
+        input?.focus({ preventScroll: true });
+      }, 450);
+      return;
+    }
+    navigate({ to: "/", hash: "contact" });
+  }
+
+  return (
+    <div className="floating-dock" role="region" aria-label="Quick studio actions">
+      <div className="floating-dock-pill">
+        <Link
+          to="/work"
+          className="floating-dock-btn is-brand"
+          aria-label="View RudolX concept work"
+          title="View concept work"
+        >
+          <span className="dock-brand-mark" aria-hidden="true">R</span>
+        </Link>
+        <a
+          href={`tel:${site.phone}`}
+          className="floating-dock-btn is-call"
+          aria-label={`Call RudolX at ${site.phone}`}
+          title={`Call ${site.phone}`}
+        >
+          <Phone size={17} strokeWidth={2.2} aria-hidden="true" />
+        </a>
+        <button
+          type="button"
+          className="floating-dock-btn is-chat"
+          onClick={goToContact}
+          aria-label="Send a message to RudolX"
+          title="Message RudolX"
+        >
+          <MessageSquare size={17} strokeWidth={2.2} aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  );
+}
 
 function SiteLink({
   item,
@@ -28,7 +82,9 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const onDarkHero = pathname.startsWith("/work/") && pathname.length > "/work/".length;
+  const onDarkHero =
+    pathname === "/" ||
+    (pathname.startsWith("/work/") && pathname.length > "/work/".length);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -158,6 +214,7 @@ export function SiteFooter() {
         <span>Made for ideas with a little more spark.</span>
         <Link to="/" hash="top">Back to top ↑</Link>
       </div>
+      <FloatingActionDock />
     </footer>
   );
 }
