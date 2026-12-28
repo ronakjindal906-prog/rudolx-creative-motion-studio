@@ -247,6 +247,11 @@ export const cases: CaseStudy[] = [
 export const galleryTop = ["g1", "g2", "g3", "g4", "g8", "c3"];
 export const galleryBottom = ["g5", "g6", "g7", "c2", "g9", "c4"];
 
+export const floatingPillRows = [
+  ["STRATEGY", "MOTION", "STORYTELLING", "DESIGN", "DIGITAL", "CULTURE"],
+  ["BRANDING", "DIRECTION", "FILMS", "EDITING", "CREATIVE", "IDENTITY"],
+] as const;
+
 export const industries = [
   "Fashion",
   "Beauty",

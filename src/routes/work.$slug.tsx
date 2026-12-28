@@ -47,7 +47,7 @@ function CasePage() {
   const heroImage = project.media[0]?.image ?? "g1";
   return (
     <>
-      <section className={`case-hero ${project.tone}`} aria-labelledby="case-title">
+      <section className={`case-hero case-hero-toned ${project.tone}`} aria-labelledby="case-title">
         <div className="case-hero-copy">
           <span className="eyebrow">Independent concept · {project.kind}</span>
           <h1 id="case-title">{project.headline}<span>{project.headlineAccent}</span></h1>

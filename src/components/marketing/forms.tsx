@@ -9,7 +9,10 @@ function value(formData: FormData, key: string) {
 }
 
 export function ContactForm() {
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState<{ type: "idle" | "success" | "error"; text: string }>({
+    type: "idle",
+    text: "",
+  });
   const submitContact = useServerFn(sendContact);
   const mutation = useMutation({ mutationFn: submitContact });
 
@@ -17,25 +20,32 @@ export function ContactForm() {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
-    setStatus("");
+    const name = value(data, "name").trim();
+    const email = value(data, "email").trim();
+    const message = value(data, "message").trim();
+    if (!name || !email || !message) {
+      setStatus({ type: "error", text: "Please fill in your name, email, and message." });
+      return;
+    }
+    setStatus({ type: "idle", text: "" });
     try {
       const result = await mutation.mutateAsync({
         data: {
-          name: value(data, "name"),
-          email: value(data, "email"),
+          name,
+          email,
           phone: value(data, "phone"),
-          message: value(data, "message"),
+          message,
           trap: value(data, "website"),
         },
       });
       if (!result.ok) {
-        setStatus("We couldn't save that just now. Please try again.");
+        setStatus({ type: "error", text: "We couldn't save that just now. Please try again." });
         return;
       }
       form.reset();
-      setStatus("Thanks — your message is saved. We’ll be in touch.");
+      setStatus({ type: "success", text: "Thanks — your message is saved. We’ll be in touch." });
     } catch {
-      setStatus("We couldn't save that just now. Please try again.");
+      setStatus({ type: "error", text: "We couldn't save that just now. Please try again." });
     }
   }
 
@@ -64,7 +74,9 @@ export function ContactForm() {
         <input autoComplete="off" name="website" tabIndex={-1} />
       </label>
       <div className="form-submit-row">
-        <p className="form-status" role="status" aria-live="polite">{status}</p>
+        <p className={`form-status${status.type !== "idle" ? ` is-${status.type}` : ""}`} role="status" aria-live="polite">
+          {status.text}
+        </p>
         <button className="form-submit" disabled={mutation.isPending} type="submit">
           {mutation.isPending ? "Sending…" : "Send message"}
           <span aria-hidden="true">↗</span>
@@ -75,7 +87,10 @@ export function ContactForm() {
 }
 
 export function WorkshopForm() {
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState<{ type: "idle" | "success" | "error"; text: string }>({
+    type: "idle",
+    text: "",
+  });
   const submitWorkshop = useServerFn(joinWorkshop);
   const mutation = useMutation({ mutationFn: submitWorkshop });
 
@@ -83,13 +98,20 @@ export function WorkshopForm() {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
-    setStatus("");
+    const firstName = value(data, "firstName").trim();
+    const lastName = value(data, "lastName").trim();
+    const email = value(data, "email").trim();
+    if (!firstName || !lastName || !email) {
+      setStatus({ type: "error", text: "Please fill in your name and email address." });
+      return;
+    }
+    setStatus({ type: "idle", text: "" });
     try {
       const result = await mutation.mutateAsync({
         data: {
-          firstName: value(data, "firstName"),
-          lastName: value(data, "lastName"),
-          email: value(data, "email"),
+          firstName,
+          lastName,
+          email,
           phone: value(data, "phone"),
           organisation: value(data, "organisation"),
           describesYou: value(data, "describesYou"),
@@ -98,13 +120,13 @@ export function WorkshopForm() {
         },
       });
       if (!result.ok) {
-        setStatus("We couldn't save that just now. Please try again.");
+        setStatus({ type: "error", text: "We couldn't save that just now. Please try again." });
         return;
       }
       form.reset();
-      setStatus("Thanks — your workshop interest is saved.");
+      setStatus({ type: "success", text: "Thanks — your workshop interest is saved." });
     } catch {
-      setStatus("We couldn't save that just now. Please try again.");
+      setStatus({ type: "error", text: "We couldn't save that just now. Please try again." });
     }
   }
 
@@ -145,7 +167,9 @@ export function WorkshopForm() {
         <input autoComplete="off" name="website" tabIndex={-1} />
       </label>
       <div className="form-submit-row">
-        <p className="form-status" role="status" aria-live="polite">{status}</p>
+        <p className={`form-status${status.type !== "idle" ? ` is-${status.type}` : ""}`} role="status" aria-live="polite">
+          {status.text}
+        </p>
         <button className="form-submit" disabled={mutation.isPending} type="submit">
           {mutation.isPending ? "Sending…" : "Send interest"}
           <span aria-hidden="true">↗</span>

@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useChildMatches } from "@tanstack/react-router";
 
 import { ProjectCard } from "@/components/marketing/project-card";
 import { cases } from "@/lib/content";
@@ -18,6 +18,11 @@ export const Route = createFileRoute("/work")({
 });
 
 function WorkPage() {
+  const childMatches = useChildMatches();
+  if (childMatches.length > 0) {
+    return <Outlet />;
+  }
+
   return (
     <>
       <section className="subpage-hero" aria-labelledby="work-title">

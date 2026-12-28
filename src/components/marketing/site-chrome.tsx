@@ -1,6 +1,7 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
+import { StudioClock } from "@/components/marketing/editing-suite";
 import { footerItems, menuItems, site, socials } from "@/lib/site";
 
 function SiteLink({
@@ -25,6 +26,16 @@ function SiteLink({
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const onDarkHero = pathname.startsWith("/work/") && pathname.length > "/work/".length;
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -41,7 +52,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header${scrolled || onDarkHero ? " is-scrolled" : ""}${open ? " is-menu-open" : ""}`}>
         <Link
           to="/"
           hash="top"
@@ -142,7 +153,8 @@ export function SiteFooter() {
         RUDOL<span>X</span>
       </div>
       <div className="footer-bottom">
-        <span>© {site.name}</span>
+        <span>© {new Date().getFullYear()} {site.name}</span>
+        <StudioClock />
         <span>Made for ideas with a little more spark.</span>
         <Link to="/" hash="top">Back to top ↑</Link>
       </div>

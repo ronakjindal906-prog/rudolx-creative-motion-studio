@@ -1,10 +1,17 @@
 import { Link } from "@tanstack/react-router";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 import { ArtImage } from "@/components/marketing/art-image";
+import {
+  CountUpStat,
+  FloatingWordPills,
+  HeroTimelineStrip,
+  HorizontalWorkReel,
+  ManifestoTimecode,
+  ServicesAccordion,
+} from "@/components/marketing/editing-suite";
 import { ContactForm } from "@/components/marketing/forms";
-import { ProjectCard } from "@/components/marketing/project-card";
 import {
   briefs,
   cases,
@@ -20,36 +27,112 @@ import { site } from "@/lib/site";
 function IntroOverlay() {
   return (
     <div className="site-intro" aria-hidden="true">
-      <span className="intro-mark">R</span>
-      <span className="intro-word">RudolX</span>
+      <div className="intro-slate">
+        <span className="intro-slate-meta">RUDOLX · CUT 01</span>
+        <span className="intro-mark">R</span>
+        <span className="intro-word">RudolX</span>
+        <div className="intro-timeline-bar">
+          <i />
+        </div>
+      </div>
     </div>
   );
 }
 
 function Hero() {
   const heroRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
-  const illustrationY = useTransform(scrollYProgress, [0, 1], [0, 100]);
-  const illustrationTilt = useTransform(scrollYProgress, [0, 1], [0, -5]);
+  const illustrationY = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [0, 96]);
+  const illustrationTilt = useTransform(scrollYProgress, [0, 1], reduceMotion ? [0, 0] : [0, -5]);
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title" ref={heroRef}>
-      <div className="hero-copy">
-        <span className="eyebrow">Independent marketing & creative studio</span>
-        <h1 id="hero-title">Good ideas<span>go places.</span></h1>
-        <p className="hero-lede">We give ambitious brands the strategy, story and making power to move forward.</p>
-        <div className="hero-actions">
-          <Link to="/" hash="contact" className="round-link">
-            <span>Tell us what you’re making</span><span aria-hidden="true">↗</span>
-          </Link>
-          <Link to="/" hash="projects" className="text-link">See what we make <span aria-hidden="true">↓</span></Link>
+      <div className="hero-grid">
+        <div className="hero-copy">
+          <motion.span
+            className="eyebrow hero-eyebrow"
+            initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.65 }}
+          >
+            <i className="eyebrow-dot" aria-hidden="true" />
+            Creative motion studio · Independent thinking
+          </motion.span>
+          <h1 id="hero-title">
+            <span className="hero-line-mask">
+              <motion.span
+                className="hero-line"
+                initial={reduceMotion ? false : { y: "105%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.72, delay: 0.72, ease: [0.22, 1, 0.36, 1] }}
+              >
+                Good ideas
+              </motion.span>
+            </span>
+            <span className="hero-line-mask">
+              <motion.span
+                className="hero-line hero-line-accent"
+                initial={reduceMotion ? false : { y: "105%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.72, delay: 0.84, ease: [0.22, 1, 0.36, 1] }}
+              >
+                go places.
+              </motion.span>
+            </span>
+          </h1>
+          <motion.p
+            className="hero-lede"
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.58, delay: 0.96, ease: [0.22, 1, 0.36, 1] }}
+          >
+            We create what comes next — pairing strategy, identity, film and motion to move ambitious brands forward.
+          </motion.p>
+          <motion.div
+            className="hero-actions"
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 1.06, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Link to="/" hash="contact" className="round-link">
+              <span>Tell us what you’re making</span>
+              <span aria-hidden="true">↗</span>
+            </Link>
+            <Link to="/" hash="projects" className="text-link">
+              Scrub the reel <span aria-hidden="true">↓</span>
+            </Link>
+          </motion.div>
         </div>
+
+        <motion.div
+          className="hero-art-wrap"
+          aria-hidden="true"
+          style={{ y: illustrationY, rotate: illustrationTilt }}
+        >
+          <div className="hero-art-blob">
+            <ArtImage name="i1" priority />
+          </div>
+          <span className="hero-sticker">
+            Ideas
+            <br />
+            in motion
+          </span>
+        </motion.div>
       </div>
-      <motion.div className="hero-art-wrap" aria-hidden="true" style={{ y: illustrationY, rotate: illustrationTilt }}>
-        <div className="hero-art-blob"><ArtImage name="i1" priority /></div>
-        <span className="hero-sticker">Ideas<br />in motion</span>
+
+      <motion.div
+        className="hero-suite-wrap"
+        initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, delay: 1.12, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <HeroTimelineStrip />
       </motion.div>
-      <a href="#about" className="hero-scroll">Scroll to explore <span aria-hidden="true">↓</span></a>
+
+      <a href="#about" className="hero-scroll">
+        Scroll to explore <span aria-hidden="true">↓</span>
+      </a>
     </section>
   );
 }
@@ -63,9 +146,16 @@ function Manifesto() {
     <section className="manifesto-stage" aria-label="What we believe" ref={sectionRef}>
       <div className="manifesto-sticky">
         <motion.div className="manifesto-progress" aria-hidden="true" style={{ scaleX: progressScale }} />
+        <ManifestoTimecode scrollYProgress={scrollYProgress} />
         <svg className="manifesto-arc" viewBox="0 0 1000 180" role="img" aria-label="RudolX, ideas that turn lights on">
-          <defs><path id="manifesto-curve" d="M 25 155 Q 500 -20 975 155" /></defs>
-          <text><textPath href="#manifesto-curve" startOffset="50%" textAnchor="middle">RUDOLX · IDEAS THAT TURN LIGHTS ON · RUDOLX ·</textPath></text>
+          <defs>
+            <path id="manifesto-curve" d="M 25 155 Q 500 -20 975 155" />
+          </defs>
+          <text>
+            <textPath href="#manifesto-curve" startOffset="50%" textAnchor="middle">
+              RUDOLX · IDEAS THAT TURN LIGHTS ON · RUDOLX ·
+            </textPath>
+          </text>
         </svg>
         <motion.h2
           className="manifesto-title"
@@ -74,9 +164,13 @@ function Manifesto() {
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          Make it clear.<br />Make it <em>count.</em>
+          Make it clear.
+          <br />
+          Make it <em>count.</em>
         </motion.h2>
-        <p className="manifesto-copy">The best work starts with a good question, gets better with a brave idea, and earns its place in the real world.</p>
+        <p className="manifesto-copy">
+          The best work starts with a good question, gets better with a brave idea, and earns its place in the real world.
+        </p>
         <span className="manifesto-mark">R·X / 01</span>
       </div>
     </section>
@@ -98,11 +192,16 @@ function About() {
         </motion.div>
         <div className="about-copy">
           <span className="eyebrow">A small studio for big moves</span>
-          <h2 className="section-heading" id="about-title">Strategy with<br />a <em>spark.</em></h2>
-          <p className="section-lede">RudolX brings clear thinking and creative craft together. From the first “what if?” to the last detail on screen, we build work that feels like you and gives people a reason to care.</p>
+          <h2 className="section-heading" id="about-title">
+            Strategy with
+            <br />a <em>spark.</em>
+          </h2>
+          <p className="section-lede">
+            RudolX brings clear thinking and creative craft together. From the first “what if?” to the last frame on screen, we build work that feels like you and gives people a reason to care.
+          </p>
           <div className="about-note">
             <strong>01 → 01</strong>
-            <span>One connected team, from the first thought to the finished thing.</span>
+            <span>One connected team, from the first thought to the finished cut.</span>
           </div>
         </div>
       </div>
@@ -115,48 +214,45 @@ function Services() {
     <section className="services-section section-pad scroll-reveal" id="services" aria-labelledby="services-title">
       <div className="services-head">
         <div>
-          <span className="eyebrow">What we do best</span>
-          <h2 className="section-heading" id="services-title">Good work.<br /><em>All together.</em></h2>
+          <span className="eyebrow">What we do best · select a track</span>
+          <h2 className="section-heading" id="services-title">
+            Good work.
+            <br />
+            <em>All together.</em>
+          </h2>
         </div>
-        <p className="section-lede">Bring us one piece or the whole puzzle. We connect the thinking, making and momentum behind your next move.</p>
+        <p className="section-lede">
+          Bring us one piece or the whole puzzle. Open any discipline below to inspect the craft, deliverables and direction behind it.
+        </p>
       </div>
-      <div className="service-list">
-        {services.map((service, index) => {
-          const image = service.media[0] ?? "g1";
-          return (
-            <article className="service-row" key={service.title}>
-              <div>
-                <span className="service-number">0{index + 1} / 04</span>
-                <h3 className="service-title">{service.title}</h3>
-                <p className="service-summary">{service.line}</p>
-              </div>
-              <p className="service-summary">{service.body}</p>
-              <div className="service-art"><ArtImage name={image} alt={`${service.title} concept artwork`} /></div>
-              <div className="service-tags" aria-label={`${service.title} capabilities`}>
-                {service.tags.map((tag) => <span key={tag}>{tag}</span>)}
-              </div>
-            </article>
-          );
-        })}
-      </div>
+      <ServicesAccordion services={services} />
     </section>
   );
 }
 
 function Projects() {
   return (
-    <section className="projects-section section-pad scroll-reveal" id="projects" aria-labelledby="projects-title">
-      <div className="projects-head">
-        <div>
-          <span className="eyebrow">Independent concepts · original artwork</span>
-          <h2 className="section-heading" id="projects-title">A few ideas<br />in the <em>wild.</em></h2>
+    <section className="projects-section" id="projects" aria-labelledby="projects-title">
+      <div className="projects-head-wrap">
+        <div className="projects-head">
+          <div>
+            <span className="eyebrow">Independent concepts · original artwork</span>
+            <h2 className="section-heading" id="projects-title">
+              A few ideas
+              <br />
+              in the <em>wild.</em>
+            </h2>
+          </div>
+          <Link to="/work" className="round-link">
+            <span>See all concept work</span>
+            <span aria-hidden="true">↗</span>
+          </Link>
         </div>
-        <Link to="/work" className="round-link"><span>See all concept work</span><span aria-hidden="true">↗</span></Link>
+        <p className="project-disclaimer">
+          Every project shown is an independent concept for an invented brand, not client work.
+        </p>
       </div>
-      <div className="project-grid">
-        {cases.slice(0, 3).map((item) => <ProjectCard item={item} key={item.slug} />)}
-      </div>
-      <p className="project-disclaimer">Every project shown is an independent concept for an invented brand, not client work.</p>
+      <HorizontalWorkReel items={cases} />
     </section>
   );
 }
@@ -174,23 +270,38 @@ function IndustryMarquee() {
       <div className="industries-head">
         <div>
           <span className="eyebrow">A lot of worlds. One curious mind.</span>
-          <h2 className="section-heading" id="industries-title">Curiosity has<br />no <em>category.</em></h2>
+          <h2 className="section-heading" id="industries-title">
+            Curiosity has
+            <br />
+            no <em>category.</em>
+          </h2>
         </div>
         <button className="marquee-control" type="button" onClick={() => setPlaying((value) => !value)}>
-          {playing ? "Pause ticker" : "Play ticker"}
+          {playing ? "Pause motion" : "Play motion"}
         </button>
       </div>
+
+      <FloatingWordPills playing={playing} />
+
       <div className="industry-marquee-window" aria-label="Industries RudolX is curious about">
         <div className="industry-track" data-paused={!playing}>
-          {words.map((word, index) => <span className="industry-word" key={`${word}-${index}`}>{word}<b aria-hidden="true">✳</b></span>)}
+          {words.map((word, index) => (
+            <span className="industry-word" key={`${word}-${index}`}>
+              {word}
+              <b aria-hidden="true">✳</b>
+            </span>
+          ))}
         </div>
       </div>
+
       <div className="stats-row" aria-label="Studio snapshot">
         {numbers.map((stat) => (
-          <div className="stat-item" key={stat.label}>
-            <strong className="stat-value">{stat.value}{stat.suffix}</strong>
-            <span className="stat-label">{stat.label}</span>
-          </div>
+          <CountUpStat
+            key={stat.label}
+            value={stat.value}
+            suffix={stat.suffix}
+            label={stat.label}
+          />
         ))}
       </div>
     </section>
@@ -208,9 +319,15 @@ function Benefits() {
       <div className="benefits-head">
         <div>
           <span className="eyebrow">Why work with us?</span>
-          <h2 className="section-heading" id="benefits-title">Better thinking.<br /><em>Better making.</em></h2>
+          <h2 className="section-heading" id="benefits-title">
+            Better thinking.
+            <br />
+            <em>Better making.</em>
+          </h2>
         </div>
-        <p className="section-lede">Good work is a team sport. We keep the process close, the thinking clear and the work full of intent.</p>
+        <p className="section-lede">
+          Good work is a team sport. We keep the process close, the thinking clear and the work full of intent.
+        </p>
       </div>
       <div className="benefits-grid">
         {cards.map((card, index) => (
@@ -231,16 +348,28 @@ function Difference() {
     <section className="difference-section section-pad scroll-reveal" aria-labelledby="difference-title">
       <div className="difference-head">
         <span className="eyebrow">Our DNA</span>
-        <h2 className="section-heading" id="difference-title">Less of the usual.<br /><em>More of the useful.</em></h2>
+        <h2 className="section-heading" id="difference-title">
+          Less of the usual.
+          <br />
+          <em>More of the useful.</em>
+        </h2>
       </div>
       <div className="difference-table">
         <div className="difference-column old">
           <h3 className="difference-title">The same old thing</h3>
-          <ul>{theirs.map((line) => <li key={line}>{line}</li>)}</ul>
+          <ul>
+            {theirs.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
         </div>
         <div className="difference-column new">
           <h3 className="difference-title">A more RudolX way</h3>
-          <ul>{ours.map((line) => <li key={line}>{line}</li>)}</ul>
+          <ul>
+            {ours.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -253,9 +382,15 @@ function Briefs() {
       <div className="briefs-head">
         <div>
           <span className="eyebrow">Illustrative briefs · not testimonials</span>
-          <h2 className="section-heading" id="briefs-title">A familiar<br /><em>starting point.</em></h2>
+          <h2 className="section-heading" id="briefs-title">
+            A familiar
+            <br />
+            <em>starting point.</em>
+          </h2>
         </div>
-        <p className="section-lede">A few made-up situations to show how a conversation could begin. Your real challenge will be your own.</p>
+        <p className="section-lede">
+          A few made-up situations to show how a conversation could begin. Your real challenge will be your own.
+        </p>
       </div>
       <div className="briefs-grid">
         {briefs.slice(0, 3).map((brief) => (
@@ -282,20 +417,36 @@ function Crew() {
       <div className="crew-head">
         <div>
           <span className="eyebrow">The RudolX point of view</span>
-          <h2 className="section-heading" id="crew-title">Different minds.<br /><em>One direction.</em></h2>
+          <h2 className="section-heading" id="crew-title">
+            Different minds.
+            <br />
+            <em>One direction.</em>
+          </h2>
         </div>
-        <p className="section-lede">A studio is a way of working: curious, generous with ideas and careful with the details.</p>
+        <p className="section-lede">
+          A studio is a way of working: curious, generous with ideas and careful with the details.
+        </p>
       </div>
       <div className="crew-grid">
         {crew.map((person) => (
           <article className="crew-card" key={person.label}>
             <ArtImage name={person.image} alt={`Original illustration for ${person.label}`} />
-            <div className="crew-card-copy"><span>{person.label}</span><h3>{person.title}</h3></div>
+            <div className="crew-card-copy">
+              <span>{person.label}</span>
+              <h3>{person.title}</h3>
+            </div>
           </article>
         ))}
         <div className="crew-cta">
-          <h3>Good people<br />make good work.</h3>
-          <Link to="/careers" className="round-link round-link-light"><span>Meet RudolX careers</span><span aria-hidden="true">↗</span></Link>
+          <h3>
+            Good people
+            <br />
+            make good work.
+          </h3>
+          <Link to="/careers" className="round-link round-link-light">
+            <span>Meet RudolX careers</span>
+            <span aria-hidden="true">↗</span>
+          </Link>
         </div>
       </div>
     </section>
@@ -308,7 +459,11 @@ function Faq() {
       <div className="faq-layout">
         <div>
           <span className="eyebrow">You ask, we answer</span>
-          <h2 className="section-heading" id="faq-title">A few things<br /><em>you might ask.</em></h2>
+          <h2 className="section-heading" id="faq-title">
+            A few things
+            <br />
+            <em>you might ask.</em>
+          </h2>
           <p className="section-lede">If your question isn’t here, send it our way and we’ll start there.</p>
         </div>
         <div className="faq-list">
@@ -330,11 +485,20 @@ function Contact() {
       <div className="contact-panel">
         <div className="contact-copy">
           <span className="eyebrow">Need a custom quote?</span>
-          <h2 className="contact-heading" id="contact-title">Let’s make<br />a move.</h2>
+          <h2 className="contact-heading" id="contact-title">
+            Let’s make
+            <br />a move.
+          </h2>
           <p>Tell us what you’re trying to change, make or grow. A little context is a great place to start.</p>
           <div className="contact-details">
-            <div><span className="eyebrow">Phone</span><a href={`tel:${site.phone}`}>{site.phone}</a></div>
-            <div><span className="eyebrow">Email</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
+            <div>
+              <span className="eyebrow">Phone</span>
+              <a href={`tel:${site.phone}`}>{site.phone}</a>
+            </div>
+            <div>
+              <span className="eyebrow">Email</span>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </div>
           </div>
         </div>
         <ContactForm />
